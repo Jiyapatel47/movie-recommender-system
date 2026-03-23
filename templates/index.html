@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to bottom, #141414, #000000);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: #e50914;
+            margin-top: 30px;
+            font-size: 32px;
+        }
+
+        form {
+            margin-top: 20px;
+        }
+
+        input {
+            padding: 12px;
+            width: 260px;
+            border-radius: 6px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        button {
+            padding: 12px 18px;
+            background-color: #e50914;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-left: 8px;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #ff1e1e;
+        }
+
+        h2 {
+            color: #e50914;
+            margin-top: 40px;
+        }
+
+        .movie-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .movie-card {
+            width: 180px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .movie-card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255, 0, 0, 0.4);
+        }
+
+        .movie-title {
+            margin-top: 10px;
+            font-size: 14px;
+        }
+        .movie-card {
+            background: #111;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        .movie-container {
+            margin-bottom: 40px;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>🎬 Movie Recommendation System</h1>
+
+    <form method="POST">
+        <input list="movie-list" name="movie" placeholder="Enter movie name" autocomplete="off">
+
+        <datalist id="movie-list">
+            {% for m in movies %}
+                <option value="{{ m }}">
+            {% endfor %}
+        </datalist>
+
+        <button type="submit">🔍 Recommend</button>
+    </form>
+
+    <h2>Recommended Movies:</h2>
+
+    <div class="movie-container">
+        {% for item in recommendations %}
+            <div class="movie-card">
+                <img src="{{ item[1] }}">
+                <div class="movie-title">{{ item[0] }}</div>
+            </div>
+        {% endfor %}
+    </div>
+    
+   <h2>🔥 Top Movies</h2>
+   <div class="movie-container">
+       {% for i in range(top_movies|length) %}
+           <div class="movie-card">
+              <img src="{{ top_posters[i] }}">
+              <div class="movie-title">{{ top_movies[i] }}</div>
+           </div>
+       {% endfor %}
+   </div>
+
+</body>
+</html>
